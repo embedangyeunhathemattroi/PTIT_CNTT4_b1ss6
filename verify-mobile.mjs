@@ -1,0 +1,11 @@
+import {chromium} from './app-b/node_modules/playwright/index.mjs';
+const browser = await chromium.launch({headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const page = await browser.newPage({viewport: {width: 390, height: 844}});
+await page.goto('http://localhost:5290');
+await page.getByRole('button', {name: 'Phòng họp', exact: true}).click();
+await page.getByText('Phòng Mai').waitFor();
+const boxes = await page.locator('.card').evaluateAll(nodes => nodes.map(node => ({x: node.getBoundingClientRect().x, y: node.getBoundingClientRect().y})));
+const noOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+console.log(JSON.stringify({boxes, noOverflow}));
+await page.screenshot({path: 'screenshots/B-mobile.png', fullPage: true});
+await browser.close();
