@@ -1,0 +1,12 @@
+node_modules/
+dist/
+server/data.db
+*.log
+.npm-cache/
+/app-a/
+/app-b/
+/starter-booking-app/
+/templates/
+/team-notes.md
+/make-pair.mjs
+/verify*.mjs

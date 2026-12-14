@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react';
 
 const empty = {roomId: '1', owner: 'Nam', title: '', date: '2026-12-16', startTime: '09:00', endTime: '10:00'};
 
-export default function BookingForm() {
+export default function BookingForm({selectedRoomId, onBooked}) {
   const [rooms, setRooms] = useState([]);
   const [form, setForm] = useState(empty);
   const [message, setMessage] = useState('');
@@ -10,6 +10,9 @@ export default function BookingForm() {
   useEffect(() => {
     fetch('/api/rooms').then((response) => response.json()).then(setRooms);
   }, []);
+  useEffect(() => {
+    if (selectedRoomId) setForm(current => ({...current, roomId: String(selectedRoomId)}));
+  }, [selectedRoomId]);
 
   const field = (name) => ({value: form[name], onChange: (event) => setForm({...form, [name]: event.target.value})});
 
@@ -18,6 +21,7 @@ export default function BookingForm() {
     const response = await fetch('/api/bookings', {method: 'POST', body: JSON.stringify(form)});
     const result = await response.json();
     setMessage(response.ok ? 'Đã đặt phòng' : result.error);
+    if (response.ok) onBooked?.();
   };
 
   return (
